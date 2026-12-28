@@ -1,0 +1,6 @@
+{
+  "investigation": {
+    "description": "Investigate the Kubernetes incident using only the user-provided incident description and evidence. Incident description: {incident_description}. Evidence bundle: {evidence_bundle}. As manager, plan the investigation and delegate focused analysis to relevant specialists. Ask specialists to explain which evidence supports each finding and what additional evidence is missing. Use networking or storage specialists only when relevant. Reconcile findings, identify the most likely root cause, and obtain independent review of the proposed remediation. Do not invent command output, cluster state, versions, events, or configuration. Clearly label confirmed observations, hypotheses, and unknowns. Do not recommend destructive changes without explicit warnings and a human approval checkpoint.",
+    "expected_output": "A complete Markdown Kubernetes incident report with: executive summary; incident classification and impact if evidenced; supplied evidence; confirmed observations; hypotheses ranked by likelihood; most likely root cause and confidence; missing evidence; safe diagnostic commands; ordered remediation steps; YAML changes only when justified by supplied evidence; verification steps; risks; rollback plan; and human approval checkpoints."
+  }
+}

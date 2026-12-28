@@ -1,0 +1,31 @@
+{
+  // Token-saving defaults. Hierarchical delegation remains enabled.
+  "provider": "openai",
+  "model_env": "OPENAI_MODEL",
+  "default_model": "openai/gpt-6-luna",
+  "temperature_env": "OPENAI_TEMPERATURE",
+  // null lets each model use its supported default temperature.
+  "default_temperature": null,
+  "reasoning_effort_env": "OPENAI_REASONING_EFFORT",
+  // GPT-6 Luna tool calls require "none" to return usable tool/content output.
+  "default_reasoning_effort": "none",
+
+  // Planning adds additional LLM calls. Keep it disabled for economical runs.
+  "planning": false,
+  "verbose": false,
+
+  // This is a request-rate limit, not a token limit.
+  "max_rpm": 5,
+
+  // Bound the number of reasoning/delegation turns.
+  "manager_max_iter": 3,
+  "specialist_max_iter": 2,
+
+  // Limit generated output per LLM call where supported by the provider.
+  "max_output_tokens": 1200,
+
+  // Bound input evidence to prevent accidentally sending huge log files.
+  "max_evidence_chars": 12000,
+
+  "output_directory": "reports"
+}
