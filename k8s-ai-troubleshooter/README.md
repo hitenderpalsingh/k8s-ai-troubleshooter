@@ -21,7 +21,15 @@ These controls reduce usage but do not guarantee a fixed bill. A hierarchical ru
 
 Set `OPENAI_MODEL` to an exact model identifier available to your OpenAI API account. Do not assume that a ChatGPT model name is automatically available through the API. "GPT-6 Luna" is not a verified model identifier; the default value in `.env.example` is a placeholder and may need changing before execution.
 
+## Prerequisites
+
+- Python 3.11, 3.12, or 3.13 (Python 3.12 is recommended)
+- [`uv`](https://docs.astral.sh/uv/getting-started/installation/)
+- An OpenAI API key and an API model available to your account
+
 ## Setup with uv
+
+From the project directory, run:
 
 ```bash
 uv python install 3.12
@@ -30,22 +38,50 @@ uv sync
 cp .env.example .env
 ```
 
-Edit `.env` with your API key and a supported model ID.
+Edit `.env` and replace the placeholder values:
 
-Run:
-
-```bash
-uv run k8s-troubleshooter --description "Pod is stuck in CrashLoopBackOff"
+```dotenv
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=openai/your_supported_model_id
+OPENAI_REASONING_EFFORT=none
 ```
 
-Or launch the browser UI:
+Do not commit `.env` or share your API key.
+
+## Browser UI
+
+Start the UI from the project directory:
 
 ```bash
 uv run k8s-troubleshooter-ui
 ```
 
-The UI supports multiple UTF-8 evidence uploads, renders the completed Markdown
-report, provides a download button, and lets you revisit reports saved in `reports/`.
+On its first launch, Streamlit may ask for an email address. This is optional;
+leave it blank and press Enter. Then open the URL printed in the terminal,
+normally:
+
+```text
+http://localhost:8501
+```
+
+In the UI:
+
+1. Enter a description of the Kubernetes incident.
+2. Optionally upload UTF-8 logs, manifests, `kubectl describe` output, or notes.
+3. Adjust the evidence character limit if needed.
+4. Select **Run investigation**.
+5. Review or download the generated report.
+
+Saved reports are available from the **Report history** tab and are also written
+to `reports/`. Stop the UI with `Ctrl+C` in the terminal.
+
+## Command-line usage
+
+Run an investigation with a description only:
+
+```bash
+uv run k8s-troubleshooter --description "Pod is stuck in CrashLoopBackOff"
+```
 
 Add evidence files:
 
