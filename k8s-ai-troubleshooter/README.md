@@ -64,6 +64,14 @@ normally:
 http://localhost:8501
 ```
 
+### Application preview
+
+![Kubernetes AI Troubleshooter UI](docs/images/k8s-troubleshooter-ui.png)
+
+The sidebar shows the evidence limit, configured model, and API-key status. The
+main panel contains the incident description, evidence upload, investigation
+action, and saved-report history.
+
 In the UI:
 
 1. Enter a description of the Kubernetes incident.
