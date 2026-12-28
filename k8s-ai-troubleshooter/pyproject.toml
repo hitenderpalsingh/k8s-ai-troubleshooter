@@ -8,10 +8,12 @@ dependencies = [
     "crewai",
     "json5",
     "python-dotenv",
+    "streamlit>=1.40,<2",
 ]
 
 [project.scripts]
 k8s-troubleshooter = "k8s_troubleshooter.main:main"
+k8s-troubleshooter-ui = "k8s_troubleshooter.ui:main"
 
 [build-system]
 requires = ["hatchling"]

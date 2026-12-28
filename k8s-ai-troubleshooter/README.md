@@ -38,6 +38,15 @@ Run:
 uv run k8s-troubleshooter --description "Pod is stuck in CrashLoopBackOff"
 ```
 
+Or launch the browser UI:
+
+```bash
+uv run k8s-troubleshooter-ui
+```
+
+The UI supports multiple UTF-8 evidence uploads, renders the completed Markdown
+report, provides a download button, and lets you revisit reports saved in `reports/`.
+
 Add evidence files:
 
 ```bash
